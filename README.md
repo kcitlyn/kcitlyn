@@ -46,10 +46,6 @@ kaitlyn = {
     "focus":     "Computer Architecture & Embedded Systems",
     "prev":      "SDE Intern @ AWS · GenAI Developer Tools",
     "lives_in":  "Austin, TX (school year)  ·  Houston, TX (home)",
-    "works_on":  ["agentic AI tooling", "embedded systems", "edge ML"],
-    "ask_me_about": "the last concert I went to (there are many)",
-    "fun_fact":  "1st place at Amazon's internal hackathon: 190+ engineers, "
-                 "judged by a panel of Amazon L8 directors 🏆",
 }
 ```
 
@@ -119,10 +115,6 @@ the field.
 Speech-to-text and translation across **34 languages, 76 models**, running
 entirely on your own machine. No cloud, no API keys, nothing leaving the device.
 
-**Strangers found it, starred it, forked it, and started filing feature
-requests**, none of them people I know or ever asked. Maintaining something other
-people actually depend on is still the most fun feedback I've gotten.
-
 `Python` `Vosk` `Argos`
 
 <br/>
@@ -147,8 +139,6 @@ Replaced the hand-tuned PID steering controller on UT's autonomous vehicle with 
 Gaussian Process model, which needs no manual calibration and reports its own
 uncertainty, so the car can tell when it's outside what it was trained on.
 
-**0.23 m RMSE lane tracking**, trained on a 678,000-point system-ID pipeline.
-
 `C/C++` `MATLAB/Simulink` `Python` `Controls`
 
 <br/>
@@ -163,11 +153,6 @@ subteams: recalibrate what's recoverable, emergency-brake on the rest.
 
 **🏆 The team took 1st in Overall Engineering Design at European Hyperloop Week
 2026**, the world's largest hyperloop competition.
-
-**Found the bugs by reading the firmware**: sensor hubs running at 4.7 Hz against
-a 100 Hz target (a 200 ms delay plus a blocking UART call), and an unbounded
-index that could overrun the 48-frame CAN receive buffer. Co-designed the 11-bit
-CAN ID layout so higher-priority messages always win arbitration.
 
 `C` `STM32` `CAN` `ADC/DMA` `SPI` `MAX31865`
 
