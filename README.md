@@ -20,7 +20,7 @@
      math is chars x size x 0.6: the longest line was 63 chars x 18 x 0.6 =
      ~680px, which is why 650 cut the "c" off. 720 leaves ~50px of slack. If you
      add a longer line, re-run that multiplication first. -->
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&pause=1600&color=FFB3D1&center=true&vCenter=true&width=720&height=40&lines=currently%3A%20open%20to%202027%20internships%20%26%20co-ops;currently%3A%20co-designing%20our%20hyperloop%20pod's%20control%20unit;currently%3A%20writing%20virtual%20memory%20for%20a%20teaching%20kernel" alt="currently: open to 2027 internships & co-ops · co-designing our hyperloop pod's control unit · writing virtual memory for a teaching kernel" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&pause=1600&color=FFB3D1&center=true&vCenter=true&width=720&height=40&lines=currently%3A%20open%20to%202027%20internships%20%26%20co-ops;currently%3A%20writing%20our%20hyperloop%20pod's%20firmware%20in%20C;currently%3A%20studying%20for%20finals;currently%3A%20updating%20my%20spotify%20playlist" alt="currently: open to 2027 internships & co-ops · writing our hyperloop pod's firmware in C · studying for finals · updating my spotify playlist" />
 
 [![Portfolio](https://img.shields.io/badge/✿_my_portfolio-kaitlynchen.dev-FFB3D1?style=for-the-badge&logoColor=4A2540&labelColor=FFD6E8)](https://kaitlynchen.dev)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-F9A8D4?style=for-the-badge&logo=linkedin&logoColor=4A2540&labelColor=FFD6E8)](https://www.linkedin.com/in/kaitlynychen)
@@ -269,8 +269,9 @@ Every project above, written up in full.
 
 ## ✿ currently
 
-- 🔧 **building**: our hyperloop pod's vehicle control unit
-- 🧠 **writing**: virtual memory for the Pintos teaching kernel
+- 🔧 **building**: our hyperloop pod's firmware, in C
+- 📚 **studying**: for finals
+- 🎧 **updating**: my spotify playlist
 - 🌱 **learning**: how LLM inference systems work, and how data moves through the infrastructure under them
 - 💌 **looking for**: 2027 internships & co-ops (spring, summer, or fall) in AI infrastructure, ML systems, and systems software
 
