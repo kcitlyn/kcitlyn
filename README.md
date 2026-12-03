@@ -20,7 +20,7 @@
      math is chars x size x 0.6: the longest line was 63 chars x 18 x 0.6 =
      ~680px, which is why 650 cut the "c" off. 720 leaves ~50px of slack. If you
      add a longer line, re-run that multiplication first. -->
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&pause=1600&color=FFB3D1&center=true&vCenter=true&width=720&height=40&lines=currently%3A%20open%20to%202027%20internships%20%26%20co-ops;currently%3A%20designing%20a%20hyperloop%20control%20unit;currently%3A%20studying%20computer%20architecture%20and%20AI%20infrastructure" alt="currently: open to 2027 internships & co-ops · designing a hyperloop control unit · studying computer architecture and AI infrastructure" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&pause=1600&color=FFB3D1&center=true&vCenter=true&width=720&height=40&lines=currently%3A%20open%20to%202027%20internships%20%26%20co-ops;currently%3A%20co-designing%20our%20hyperloop%20pod's%20control%20unit;currently%3A%20writing%20virtual%20memory%20for%20a%20teaching%20kernel" alt="currently: open to 2027 internships & co-ops · co-designing our hyperloop pod's control unit · writing virtual memory for a teaching kernel" />
 
 [![Portfolio](https://img.shields.io/badge/✿_my_portfolio-kaitlynchen.dev-FFB3D1?style=for-the-badge&logoColor=4A2540&labelColor=FFD6E8)](https://kaitlynchen.dev)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-F9A8D4?style=for-the-badge&logo=linkedin&logoColor=4A2540&labelColor=FFD6E8)](https://www.linkedin.com/in/kaitlynychen)
@@ -64,48 +64,26 @@ explained to me, which turns out to be most of engineering.
 
 <br/>
 
-### 🤖 Agent tooling at AWS &nbsp;·&nbsp; *SDE Intern, GenAI Developer Tools · Summer 2026*
+### 🚄 Texas Guadaloop &nbsp;·&nbsp; *Embedded Software Engineer · Jan 2026 – present*
 
-**More context made the agent worse.** Fetching tools on demand instead of
-preloading them cut idle context **70% (58K → 17K tokens)** and scored **7.6
-points higher**, because an agent already holding a close-enough tool stops
-looking for the right one.
+Writing the firmware for the vehicle control unit (VCU), the hyperloop pod's
+brain. Each loop, an STM32F446 reads the latest health flags from 11 nodes on a
+500 kbit/s CAN bus, checks failure exits in a fixed priority order, and
+broadcasts the pod's state. Each unit turns that state into its own actuation.
 
-To make on-demand work, I built a self-augmenting **agent runtime**: a proxy that spawns child MCP servers as live
-subprocesses, so an agent pulls a tool from a ~4,000-server enterprise registry
-and uses it **mid-session with no restart**, hardened against prompt injection and
-tool poisoning. A 26-scenario eval suite I wrote took task success from **22% to
-79%**. 3 services, 369 tests, warm lookups under 10 ms, plus a serverless
-telemetry pipeline (Lambda, CloudWatch) built so observability can never slow or
-break a tool call.
-
-**🏅 People's Choice Award at Amazon's AI Intern Expo.**
-
-`TypeScript` `Java` `MCP` `Lambda` `CloudWatch`
-
-<br/>
-
-### 🚄 Texas Guadaloop &nbsp;·&nbsp; *embedded software engineer, hyperloop pod*
-
-Building the vehicle control unit (VCU), the pod's brain: an STM32F446 that reads
-a health flag from every unit, decides the pod's state, and broadcasts it over a
-500 kbit/s CAN bus. Each unit turns that state into its own actuation.
-
-- **13-state control state machine**, designed in PlantUML, from startup and
-  health checks through levitation, precharge, accelerate, coast, and brake.
-  Every waiting state has a timeout, so a unit that never answers can't stall the
-  pod, and it's a pure function of the latest flags, so it can be tested before
-  it ever touches hardware.
-- **Failures grouped by severity** into three responses: controlled descent,
-  pneumatic brake, or a full power-off. When two fire at once, the more final one
-  wins.
-- **The state broadcast doubles as a heartbeat.** If the VCU goes quiet, units
-  pull a shared hardwired line low and finish the descent and braking on their
-  own, with no VCU and no CAN.
-- **CAN priority scheme** (co-designed): every unit has an action, idle, and data
-  ID, so state changes and faults always win arbitration over heartbeats and raw
-  telemetry. Units send 4-bit health flags instead of raw readings, with a round
-  counter that separates new data from delayed data.
+- **13-state control state machine** (co-designed in PlantUML). Each fault maps
+  to controlled descent, pneumatic brake, or full power-off, and the most severe
+  wins when faults overlap. Wait states time out, and the logic is a pure
+  function, testable before hardware.
+- **Found why our sensor hubs ran at 4.7 Hz against a 100 Hz target** (a 200 ms
+  debug delay plus a blocking UART call), then verified 100 Hz on hardware once
+  both were gone. Also caught an unbounded index that could overrun the 48-frame
+  CAN receive buffer.
+- **The state broadcast doubles as a heartbeat** (specified). If it stops, nodes
+  pull a hardwired shutdown line and brake without the controller or CAN, and a
+  round counter marks stale health flags as failed.
+- **CAN ID layout** (co-developed): each unit has action, idle, and data IDs, so
+  fault and state-change frames win when frames contend for the bus.
 
 **🏆 The team took 1st in Overall Engineering Design at European Hyperloop Week
 2026.**
@@ -114,28 +92,89 @@ a health flag from every unit, decides the pod's state, and broadcasts it over a
 
 <br/>
 
-### 🩺 edgedoctor &nbsp;·&nbsp; [`repo →`](https://github.com/kcitlyn/edgedoctor) &nbsp;*(in progress)*
+### 🤖 Amazon (AWS) &nbsp;·&nbsp; *SDE Intern, GenAI Developer Tools · Summer 2026*
 
-Diagnoses why a model fails or degrades when deployed to edge hardware, from
-TensorRT build logs, Polygraphy accuracy comparisons, and ONNX Runtime profiles.
-v0.1: TensorRT and ONNX Runtime backends working; real-hardware validation in
-progress.
+Built a TypeScript runtime that adds **Model Context Protocol (MCP)** tool
+servers to live agent sessions: it launches each server as a child process,
+discovers its tools over stdin/stdout, and routes calls by namespaced tool name.
+Unresponsive servers get SIGTERM, then SIGKILL if needed, a relaunch, and their
+tools pulled from the session if recovery fails.
 
-`Python` `TensorRT` `ONNX Runtime` `Edge AI` `ML Tooling`
+Wrote **26 evaluation scenarios** with deterministic state checks for my team's
+eval harness. On the same tasks and scoring, the team's existing MCP server alone
+reached **22.1%** task success; mine alone reached **78.8%**.
+
+**🏅 People's Choice Award at Amazon's AI Intern Expo.**
+
+`TypeScript` `MCP` `child processes` `IPC (stdio)` `POSIX signals`
 
 <br/>
 
-### 🐱 Cat Ninja: Fruit Ninja on bare-metal MSPM0 &nbsp;·&nbsp; [`repo →`](https://github.com/kcitlyn/319k-final)
+### 🚗 Texas EcoCar &nbsp;·&nbsp; *Connected & Automated Vehicles · Spring 2026*
 
-A slicing game in bare-metal C/C++ on a TI
-MSPM0G3507 (ARM Cortex-M0+), running on a PCB I designed and soldered myself.
-Final project for ECE 319H, built with a lab partner.
+Replaced a gain-scheduled PID steering controller with a **Gaussian Process**
+model that needs no manual calibration and matches lane tracking at 0.23 m RMSE.
+Its prediction variance doubles as a fault detector: an 11,600× spike flags
+out-of-envelope driving and falls back to proportional control.
 
-**30 Hz game engine with no OS underneath**: an 8-state FSM, two ST7735 LCDs on
-one SPI bus, joystick and slide pot on a sequenced ADC, and 11 kHz audio out of
-a 5-bit DAC.
+`C/C++` `MATLAB/Simulink` `Python` `Gaussian Process regression`
 
-`C/C++` `TI MSPM0` `ARM Cortex-M0+` `SPI` `ADC` `DAC` `PCB design`
+<br/>
+
+### 🧠 Pintos OS kernel &nbsp;·&nbsp; *Operating Systems · Fall 2026*
+
+Demand-paged virtual memory and user programs for the Pintos teaching kernel, in
+C on x86: supplemental page tables, a frame table with clock eviction, swap, and
+stack growth, plus 13 validated system calls. User-buffer pages are faulted in
+and **pinned before the file-system lock is taken**, so eviction can never pull a
+page out from under I/O. *(Course code stays private.)*
+
+`C` `x86` `Virtual memory` `Synchronization` `System calls`
+
+<br/>
+
+### 🐱 Cat Ninja &nbsp;·&nbsp; [`repo →`](https://github.com/kcitlyn/319k-final) &nbsp;*Spring 2026*
+
+A slicing game in bare-metal C/C++ on a TI MSPM0G3507 (ARM Cortex-M0+), on a PCB
+I co-built with my lab partner for ECE 319H. **160×128 graphics on a chip with
+32 KiB of SRAM**, where a full framebuffer alone would need 40 KiB, so rows draw
+straight to the SPI LCD. A 30 Hz timer interrupt paces the main loop, two ST7735
+LCDs share one SPI bus, and audio runs at 11 kHz out of a 5-bit DAC.
+
+`C/C++` `TI MSPM0` `ARM Cortex-M0+` `SPI` `ADC` `DAC` `KiCad`
+
+<br/>
+
+### 🐚 yash &nbsp;·&nbsp; *Operating Systems · Fall 2026*
+
+A Unix shell from scratch in C17: fork/exec, redirection, pipes, and process
+groups, with `fg`/`bg`/`jobs` job control driven by SIGINT, SIGTSTP, and SIGCHLD.
+*(Course code stays private.)*
+
+`C17` `Linux` `Pipes` `Signals` `Process groups`
+
+<br/>
+
+### 🩺 edgedoctor &nbsp;·&nbsp; [`repo →`](https://github.com/kcitlyn/edgedoctor) &nbsp;*(in progress)*
+
+Diagnoses why ML models break or slow down on edge hardware, from the artifacts
+deployment tools already produce. v0.1 parses TensorRT and Polygraphy logs and
+analyzes ONNX Runtime CPU profiles, down to the first layer where FP32 and INT8
+outputs drift apart. Validation on edge hardware is in progress.
+
+`Python` `TensorRT` `ONNX Runtime` `Edge AI`
+
+<br/>
+
+### 👤 TrainYourFace &nbsp;·&nbsp; [`repo →`](https://github.com/kcitlyn/TrainYourFace)
+
+A face-recognition pipeline that runs a liveness check before matching and
+**fails closed** when it can't verify one, because my first version greeted a
+printed photo of me by name. **0.44 ms median latency** for the liveness stage
+(batch size 1, Apple silicon), ISO/IEC 30107-3 metrics in the eval harness, 421
+tests. Verified end to end on synthetic data so far.
+
+`Python` `PyTorch` `ONNX Runtime` `CoreML` `OpenCV`
 
 <br/>
 
@@ -144,48 +183,23 @@ a 5-bit DAC.
 [![Stars](https://img.shields.io/github/stars/kcitlyn/PolyScribe?style=flat-square&label=stars&color=FFB3D1&labelColor=FFD6E8)](https://github.com/kcitlyn/PolyScribe/stargazers)
 [![Forks](https://img.shields.io/github/forks/kcitlyn/PolyScribe?style=flat-square&label=forks&color=F9A8D4&labelColor=FFD6E8)](https://github.com/kcitlyn/PolyScribe/forks)
 
-Speech-to-text and translation across **34 languages, 76 models**, running
-entirely on your own machine. No cloud, no API keys, nothing leaving the device.
+Offline speech-to-text and translation across **34 languages and 76 models**.
+Nothing leaves the device. Open source under MIT, picked up by users I've never
+met.
 
 `Python` `Vosk` `Argos`
 
 <br/>
 
-### 👤 TrainYourFace &nbsp;·&nbsp; [`repo →`](https://github.com/kcitlyn/TrainYourFace)
+### 🥇 Ctrl+Meet &nbsp;·&nbsp; [`case study →`](https://github.com/kcitlyn/ctrl-meet) &nbsp;*Summer 2026*
 
-Face recognition that knows when it's being fooled. A liveness model tells a real
-face from a photo or a phone screen, and recognition is gated behind it, so
-holding up a picture of me doesn't unlock anything.
+**🏆 1st place at Amazon's intern hackathon, out of 190+ participants**: a
+cohort-wide peer vote, then a panel of Amazon L8 directors. Matches interns
+across teams with a recommender that scores by Gower similarity and weights each
+survey question by its entropy. I wrote the two-sided invite protocol and
+calendar booking: 50 of the team's 109 commits and 138 of its 157 tests.
 
-**Liveness in 0.44 ms** on a 1.0 MB model, 1.3% of a 30 fps frame budget
-(ONNX Runtime, CoreML execution provider, Apple M-series), scored with the
-ISO/IEC 30107-3 metrics the field actually reports. 421 tests.
-
-`Python` `PyTorch` `ONNX Runtime` `CoreML` `Anti-spoofing` `Edge AI`
-
-<br/>
-
-### 🥇 Ctrl+Meet &nbsp;·&nbsp; [`repo →`](https://github.com/kcitlyn/ctrl-meet)
-
-Cross-team matchmaking for interns flown to a new city and seated on heads-down
-teams. A 16-question survey feeds a recommender that weights each question by how
-much it actually distinguishes people. Shipped on real AWS behind SSO.
-
-**🏆 Won the entire hackathon, out of 190+ participants.** Cleared a cohort-wide
-peer vote, then a panel of Amazon L8 directors picked it as the best build in
-the field.
-
-`React` `Lambda` `DynamoDB` `Bedrock` `RAG` `CDK`
-
-<br/>
-
-### 🚗 Texas EcoCar &nbsp;·&nbsp; *ML steering controller for an autonomous vehicle*
-
-Replaced the hand-tuned PID steering controller on UT's autonomous vehicle with a
-Gaussian Process model, which needs no manual calibration and reports its own
-uncertainty, so the car can tell when it's outside what it was trained on.
-
-`C/C++` `MATLAB/Simulink` `Python` `Controls`
+`React` `AWS Lambda` `DynamoDB` `Bedrock` `CDK`
 
 <br/>
 
@@ -214,39 +228,28 @@ Every project above, written up in full.
 
 ## ✿ my toolbox
 
+<!-- Matches the resume's skills section and the site: about 30 things, all of
+     which I can talk through in an interview. -->
+
 <div align="center">
 
-**languages**
+**languages & tools**
 
-<img src="https://skillicons.dev/icons?i=c,cpp,py,java,ts,js,matlab,bash&theme=light" />
+<img src="https://skillicons.dev/icons?i=c,cpp,py,ts,linux,git&theme=light" />
 
-`C/C++` · `Python` · `Java` · `TypeScript/JavaScript` · `Verilog` · `MATLAB` · `Assembly (ARM Cortex-M0, LC-3)` · `SQL`
+`C` · `C++` · `Python` · `ARM assembly` · `Verilog` · `TypeScript` · `GDB` · `Valgrind` · `Git`
 
-**systems & infrastructure**
+**operating systems**
 
-<img src="https://skillicons.dev/icons?i=linux,aws,docker,git,cmake&theme=light" />
+`Linux` · `virtual memory` · `system calls` · `IPC (pipes, signals)` · `semaphores & locks`
 
-`Linux` · `OS concepts (IPC, concurrency, memory management)` · `concurrency/multithreading` · `profiling` · `GDB` · `Valgrind` · `AWS Lambda` · `DynamoDB` · `API Gateway` · `CloudWatch` · `CDK` · `serverless` · `distributed systems` · `observability/telemetry`
+**embedded**
 
-**embedded & hardware**
+`ARM Cortex-M (STM32, TI MSPM0)` · `bare-metal C` · `interrupts` · `DMA` · `ADC` · `CAN bus` · `SPI / UART` · `KiCad` · `logic analyzer` · `oscilloscope`
 
-<img src="https://skillicons.dev/icons?i=raspberrypi&theme=light" />
+**ML & AI tooling**
 
-`STM32` · `ARM Cortex-M0` · `CAN bus` · `I2C/SPI/UART` · `ADC/DMA` · `real-time systems` · `FSM design` · `timers/interrupts` · `PCB layout` · `KiCad` · `LTSpice` · `datasheet bring-up` · `logic analyzer` · `oscilloscope`
-
-**AI / agentic**
-
-`MCP (Model Context Protocol)` · `LLM agents` · `Bedrock` · `RAG` · `agent evals & benchmarking` · `LLM-as-judge` · `pass@k` · `structured-output validation` · `prompt-injection defense`
-
-**ML / perception**
-
-`PyTorch` · `ONNX Runtime` · `TensorRT` · `CoreML` · `OpenCV` · `INT8 quantization` · `anti-spoofing / PAD` · `Gaussian Process regression` · `system identification`
-
-**web & testing**
-
-<img src="https://skillicons.dev/icons?i=react,nextjs,fastapi,postgres&theme=light" />
-
-`React` · `Next.js` · `FastAPI` · `PostgreSQL` · `REST APIs` · `pytest` · `Vitest` · `CI/CD (GitHub Actions)`
+`PyTorch` · `ONNX Runtime` · `MCP` · `LLM evals`
 
 </div>
 
@@ -256,8 +259,8 @@ Every project above, written up in full.
 
 | | |
 |---|---|
-| 🏆 | **1st Place, Amazon Internal Hackathon** · winner among 190+ participants |
-| 🚄 | **European Hyperloop Week 2026, Texas Guadaloop** · 1st, Overall Engineering Design **&** 1st, Highest Overall Engineering & Research Score (team award, teams from 3 continents) |
+| 🏆 | **1st Place, Amazon Intern Hackathon** · out of 190+ participants, chosen by a panel of Amazon L8 directors |
+| 🚄 | **European Hyperloop Week 2026, Texas Guadaloop** · 1st, Overall Engineering Design (team award) |
 | 🏅 | **People's Choice Award, Amazon AI Intern Expo** |
 | 🌸 | **NCWIT Aspirations in Computing** · National Honorable Mention **&** Houston Affiliate Winner |
 | 🎓 | **Engineering Honors** + **Engineering Honors Scholarship** · UT Austin Cockrell School |
@@ -267,6 +270,7 @@ Every project above, written up in full.
 ## ✿ currently
 
 - 🔧 **building**: our hyperloop pod's vehicle control unit
+- 🧠 **writing**: virtual memory for the Pintos teaching kernel
 - 🌱 **learning**: how LLM inference systems work, and how data moves through the infrastructure under them
 - 💌 **looking for**: 2027 internships & co-ops (spring, summer, or fall) in AI infrastructure, ML systems, and systems software
 
